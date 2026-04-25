@@ -1,0 +1,32 @@
+name = "olympiadplayground"
+main = "worker/src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Serve the built SPA from frontend/dist as static assets.
+# Any path not matched by a Worker route falls back to the SPA shell.
+[assets]
+directory = "frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# D1 database binding (create with: wrangler d1 create olympiad-db)
+[[d1_databases]]
+binding = "DB"
+database_name = "olympiad-db"
+database_id = "REPLACE_WITH_D1_ID"
+
+# R2 bucket for raw .tex uploads (create with: wrangler r2 bucket create olympiad-tex)
+[[r2_buckets]]
+binding = "TEX_BUCKET"
+bucket_name = "olympiad-tex"
+
+# Workers AI binding (used for parsing tex into structured problems)
+[ai]
+binding = "AI"
+
+# Optional: external Anthropic API key (set via `wrangler secret put ANTHROPIC_API_KEY`)
+[vars]
+AI_PROVIDER = "workers-ai"        # or "anthropic"
+AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+ANTHROPIC_MODEL = "claude-sonnet-4-6"

@@ -1,0 +1,23 @@
+{
+  "name": "olympiadplayground",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Olympiad problem ranking platform on Cloudflare (Workers + D1 + R2 + Workers AI)",
+  "workspaces": [
+    "frontend",
+    "worker"
+  ],
+  "scripts": {
+    "dev": "npm --workspace worker run dev",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "build": "npm --workspace frontend run build",
+    "deploy": "npm --workspace frontend run build && npm --workspace worker run deploy",
+    "db:init": "wrangler d1 execute olympiad-db --file=db/schema.sql",
+    "db:init:remote": "wrangler d1 execute olympiad-db --remote --file=db/schema.sql",
+    "db:seed": "wrangler d1 execute olympiad-db --file=db/seed.sql",
+    "db:seed:remote": "wrangler d1 execute olympiad-db --remote --file=db/seed.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^3.95.0"
+  }
+}
